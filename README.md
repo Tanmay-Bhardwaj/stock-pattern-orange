@@ -17,9 +17,9 @@
 
 ## 📸 Preview
 
-> Screenshots from the actual Orange workflow (keep these files in your repo root or in a `screenshots/` folder and adjust paths if needed).
+> Screenshots from the actual Orange workflow (all stored in `/screenshots`).
 
-![Test & Score](tests_and_scores.png)
+![Test & Score](./screenshots/tests_and_scores.png)
 
 ---
 
@@ -124,7 +124,7 @@ Key widgets:
 
 ### Test & Score Summary
 
-(From `tests_and_scores.png` — 5‑fold CV)
+(From `./screenshots/tests_and_scores.png` — 5‑fold CV)
 
 | Model              | AUC   | CA    | F1    | Precision | Recall | MCC   |
 |--------------------|------:|------:|------:|----------:|-------:|------:|
@@ -140,23 +140,23 @@ Key widgets:
 
 ## 🧪 Confusion Matrices & ROC Curves
 
-Place these PNGs at the repo root (or in `screenshots/` and adjust paths).
+All these files live in `screenshots/`:
 
 ### Confusion Matrices
 
 - Logistic Regression  
-  ![Logistic Regression confusion matrix](confusion_matrix_logistic_regression.png)
+  ![Logistic Regression confusion matrix](./screenshots/confusion_matrix_logistic_regression.png)
 
 - Neural Network  
-  ![Neural Network confusion matrix](confusion_matrix_neural_networks.png)
+  ![Neural Network confusion matrix](./screenshots/confusion_matrix_neural_networks.png)
 
 ### ROC Curves
 
 - ROC – Up class  
-  ![ROC Analysis Up](ROC_Analysis_up.png)
+  ![ROC Analysis Up](./screenshots/ROC_Analysis_up.png)
 
 - ROC – Down class  
-  ![ROC Analysis Down](ROC_Analysis_down.png)
+  ![ROC Analysis Down](./screenshots/ROC_Analysis_down.png)
 
 ---
 
@@ -200,9 +200,9 @@ Future improvements:
 
 ---
 
-## 🗃️ Repository Structure (Suggestion)
+## 🗃️ Repository Structure
 
-You can keep it simple:
+With your screenshots folder:
 
 ```text
 stock-pattern-orange/
@@ -210,52 +210,26 @@ stock-pattern-orange/
 ├── stock_pattern_predictor.ows
 ├── processed_stock_data.csv
 ├── logistic_regression_stock_model.pkcls
-├── confusion_matrix_logistic_regression.png
-├── confusion_matrix_neural_networks.png
-├── ROC_Analysis_up.png
-├── ROC_Analysis_down.png
-└── tests_and_scores.png
+└── screenshots/
+    ├── tests_and_scores.png
+    ├── confusion_matrix_logistic_regression.png
+    ├── confusion_matrix_neural_networks.png
+    ├── ROC_Analysis_up.png
+    └── ROC_Analysis_down.png
 ```
+
+Add more PNGs in `screenshots/` if you want (Formula, Python Script, data table) and reference them similarly.
 
 ---
 
 ## ⚙️ Reproducing the Workflow
 
-### Requirements
-
-- Orange Data Mining installed (Orange 3).
-- NASDAQ‑100 dataset CSV from Kaggle.
-
-### Steps
-
 1. Open `stock_pattern_predictor.ows` in Orange.
-2. Relink the **File** widget to your NAS100 CSV if Orange asks.
+2. Relink the **File** widget to your NAS100 CSV from Kaggle.
 3. Confirm the **Formula** widget has `body`, `upper_wick`, `lower_wick`.
 4. Confirm the **Python Script** widget creates `NextDayMove`.
-5. Open **Test & Score**, **Confusion Matrix**, and **ROC Analysis** to reproduce results.
-6. Use **Save Data** for `processed_stock_data.csv` and **Save Model** for `logistic_regression_stock_model.pkcls` if needed.
-
----
-
-## 🌐 GitHub Setup
-
-Basic commands to push this repo:
-
-```bash
-git init
-git add .
-git commit -m "Initial Orange NASDAQ-100 pattern predictor"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/stock-pattern-orange.git
-git push -u origin main
-```
-
-If GitHub already has a default README and you get a “fetch first” error:
-
-```bash
-git pull origin main --rebase
-git push -u origin main
-```
+5. Open **Test & Score**, **Confusion Matrix**, and **ROC Analysis**.
+6. Use **Save Data** for `processed_stock_data.csv` and **Save Model** for `logistic_regression_stock_model.pkcls`.
 
 ---
 
