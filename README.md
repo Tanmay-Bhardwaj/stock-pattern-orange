@@ -5,11 +5,11 @@
 **Can simple candlestick features predict NASDAQ‑100 direction?**
 
 [![Dataset](https://img.shields.io/badge/Kaggle-NASDAQ%20100%20(NAS100)%20Historical%20Price%20Data-22c55e?style=for-the-badge&logo=kaggle)](https://www.kaggle.com/datasets/novandraanugrah/nasdaq-100-nas100-historical-price-data)
-[![Built with](https://img.shields.io/badge/Built%20with-Orange%203-ff7f0e?style=for-the-badge&logo=python)]()
-[![ML Evaluation](https://img.shields.io/badge/Best%20Model-Logistic%20Regression%20(AUC%200.996)-0ea5e9?style=for-the-badge)]()
+[![Built with](https://img.shields.io/badge/Built%20with-Orange%203-ff7f0e?style=for-the-badge)]()
+[![Best Model](https://img.shields.io/badge/Best%20Model-Logistic%20Regression%20(AUC%200.996)-0ea5e9?style=for-the-badge)]()
 [![Made by Tanmay Bhardwaj](https://img.shields.io/badge/Made%20by-Tanmay%20Bhardwaj-6366f1?style=for-the-badge)]()
 
-> *A research‑style visual ML workflow that uses engineered candlestick features on NASDAQ‑100 (NAS100) index OHLCV data to study how different classifiers predict short‑horizon up/down moves.*
+> *Student research workflow on NASDAQ‑100 (NAS100) index OHLCV data, using Orange Data Mining to test whether engineered candlestick features can predict short‑horizon Up/Down moves.*
 
 </div>
 
@@ -17,46 +17,47 @@
 
 ## 📸 Preview
 
-> Orange workflow and evaluation screenshots (place these images in `screenshots/`)
+> Screenshots from the actual Orange workflow (keep these files in your repo root or in a `screenshots/` folder and adjust paths if needed).
 
-![Orange Workflow Overview](./screenshots/tests_and_scores.jpg)
+![Test & Score](tests_and_scores.png)
 
 ---
 
 ## 🔍 Research Question
 
-> **Can a small set of interpretable candlestick‑derived numerical features (body, upper wick, lower wick) extracted from NASDAQ‑100 OHLCV data predict the next move (Up/Down) better than naïve baselines?**
+**Can a small set of interpretable candlestick‑derived numerical features (body, upper wick, lower wick) extracted from NASDAQ‑100 OHLCV data predict the next movement direction (Up/Down) better than naïve baselines?**
 
 This repository contains an **Orange Data Mining** workflow that:
 
-- Loads multi‑timeframe OHLCV data for the **NASDAQ‑100 (NAS100)** index from Kaggle [web:261].
-- Engineers candlestick‑style features from OHLC data.
-- Constructs a binary `NextDayMove` target (Up vs Down).
-- Compares multiple supervised learning models inside Orange (SVM, Tree, Random Forest, Neural Network, Logistic Regression).
-- Evaluates performance with Test & Score, Confusion Matrix, and ROC Analysis widgets [web:190][web:198][web:257].
+- Uses NASDAQ‑100 (NAS100) multi‑timeframe OHLCV data from Kaggle as the primary source.
+- Engineers candlestick features from OHLC data.
+- Creates a binary `NextDayMove` target (Down / Up).
+- Compares multiple supervised ML models inside Orange.
+- Evaluates performance via Test & Score, Confusion Matrix, and ROC Analysis.
 
 ---
 
 ## 🧾 Dataset
 
-The workflow uses the Kaggle dataset:
+The data comes from the Kaggle dataset:
 
-> **NASDAQ 100 (NAS100) Historical Price Data** — multi‑timeframe OHLCV for the NAS100 index [web:261][web:258].
+> **NASDAQ 100 (NAS100) Historical Price Data**  
+> by **Novandra Anugrah** — NAS100 index multi‑timeframe OHLCV data.  
 
-- Kaggle source:  
-  [NASDAQ 100 (NAS100) Historical Price Data](https://www.kaggle.com/datasets/novandraanugrah/nasdaq-100-nas100-historical-price-data) [web:258][web:259]
-- Data type: NAS100 index historical OHLCV (Open, High, Low, Close, Volume) across multiple timeframes [web:261][web:260].
-- In the Orange workflow snapshot:
-  - ~206,703 rows loaded in the main table.
-  - Columns used: `Open`, `High`, `Low`, `Close`, `Volume`, `TickVol`, and `DateTime` as meta [file:157].
+Kaggle link:  
+[https://www.kaggle.com/datasets/novandraanugrah/nasdaq-100-nas100-historical-price-data](https://www.kaggle.com/datasets/novandraanugrah/nasdaq-100-nas100-historical-price-data)
 
-> ⚠️ Note: Only a subset of the Kaggle dataset is used in this student experiment (e.g., a specific timeframe); this repo focuses on the ML workflow rather than full time‑series modeling.
+In the Orange workflow:
+
+- The CSV is loaded via the **File** widget.
+- Columns used include typical OHLCV fields (`Open`, `High`, `Low`, `Close`, `Volume`, etc.).
+- `DateTime` is treated as a meta attribute.
 
 ---
 
 ## 🧩 Feature Engineering
 
-Candlestick‑style features are created in Orange’s **Formula** widget:
+Candlestick‑style numerical features are created in Orange’s **Formula** widget:
 
 ```text
 body       = abs(Close - Open)
@@ -64,27 +65,20 @@ upper_wick = High - max(Open, Close)
 lower_wick = min(Open, Close) - Low
 ```
 
-These features aim to capture:
+Then the **Python Script** widget:
 
-- **body** – the absolute range between open and close.
-- **upper_wick** – how far price extended above the candle body.
-- **lower_wick** – how far price extended below the candle body. [file:156][file:154]
-
-The **Python Script** widget then:
-
-- Builds the target variable: `NextDayMove ∈ {Down, Up}`.
-- Optionally labels simple **Pattern** categories (e.g., hammer‑like, doji‑like) for interpretability.
-- Outputs a processed table with:
-  - 206,702 instances,
-  - 10 features,
-  - 1 target variable (`NextDayMove`),
-  - 1 meta attribute (`DateTime`) [file:154][file:155].
+- Builds the target variable: `NextDayMove` ∈ {`Down`, `Up`}.
+- Outputs the final processed dataset that includes:
+  - Original OHLCV columns.
+  - Engineered features: `body`, `upper_wick`, `lower_wick`.
+  - Target: `NextDayMove`.
+  - Meta: `DateTime`.
 
 ---
 
 ## 🧱 Orange Workflow
 
-The core Orange pipeline:
+High‑level pipeline:
 
 ```text
 File → Formula → Python Script → Test & Score
@@ -96,7 +90,7 @@ File → Formula → Python Script → Test & Score
                                                     └── logistic_regression_stock_model.pkcls
 ```
 
-Evaluation connections:
+Evaluation setup:
 
 ```text
 Tree ────────────────┐
@@ -106,215 +100,146 @@ Logistic Regression ─┤→ Test & Score → Confusion Matrix
 SVM ─────────────────┘                └→ ROC Analysis
 ```
 
-- **File**: loads the NAS100 OHLCV CSV from Kaggle.
-- **Formula**: computes `body`, `upper_wick`, `lower_wick`.
-- **Python Script**: creates `NextDayMove` and final feature set.
-- **Test & Score**: runs 5‑fold cross‑validation over multiple learners.
-- **Confusion Matrix / ROC Analysis**: visualize misclassifications and ROC curves.
-- **Save Data**: exports `processed_stock_data.csv` [web:257][web:219].
-- **Save Model**: exports `logistic_regression_stock_model.pkcls` for reuse [web:198][web:197].
+Key widgets:
+
+- **File** – loads NASDAQ‑100 CSV from Kaggle.
+- **Formula** – computes candlestick features.
+- **Python Script** – constructs `NextDayMove` and final table.
+- **Test & Score** – 5‑fold cross‑validation over multiple learners.
+- **Confusion Matrix / ROC Analysis** – visual diagnostics.
+- **Save Data** – saves `processed_stock_data.csv`.
+- **Save Model** – saves `logistic_regression_stock_model.pkcls`.
 
 ---
 
 ## 📊 Models & Results
 
-### Models Compared
+### Models
 
 - Support Vector Machine (SVM)
 - Decision Tree
 - Random Forest
 - Neural Network
-- Logistic Regression [file:153]
+- Logistic Regression
 
-### Test & Score Summary (5‑fold CV)
+### Test & Score Summary
 
-| Model             | AUC   | CA    | F1    | Precision | Recall | MCC   |
-|------------------|------:|------:|------:|----------:|-------:|------:|
-| SVM              | 0.501 | 0.504 | 0.502 | 0.502     | 0.504  | 0.002 |
-| Tree             | 0.536 | 0.534 | 0.533 | 0.533     | 0.534  | 0.064 |
-| Random Forest    | 0.572 | 0.552 | 0.551 | 0.551     | 0.552  | 0.100 |
-| Neural Network   | 0.898 | 0.807 | 0.807 | 0.807     | 0.807  | 0.614 |
-| Logistic Regression | **0.996** | **0.978** | **0.978** | **0.978** | **0.978** | **0.955** |
+(From `tests_and_scores.png` — 5‑fold CV)
 
-These metrics are taken directly from the Orange **Test & Score** widget [file:153].
+| Model              | AUC   | CA    | F1    | Precision | Recall | MCC   |
+|--------------------|------:|------:|------:|----------:|-------:|------:|
+| SVM                | 0.501 | 0.504 | 0.502 | 0.502     | 0.504  | 0.002 |
+| Tree               | 0.536 | 0.534 | 0.533 | 0.533     | 0.534  | 0.064 |
+| Random Forest      | 0.572 | 0.552 | 0.551 | 0.551     | 0.552  | 0.100 |
+| Neural Network     | 0.898 | 0.807 | 0.807 | 0.807     | 0.807  | 0.614 |
+| Logistic Regression| **0.996** | **0.978** | **0.978** | **0.978** | **0.978** | **0.955** |
 
-### Confusion Matrix Highlights
-
-#### Logistic Regression
-
-- True Down → Down: 106,795  
-- True Down → Up: 1,196  
-- True Up → Down: 3,447  
-- True Up → Up: 95,264 [file:149]
-
-#### Neural Network
-
-- True Down → Down: 89,608  
-- True Down → Up: 18,383  
-- True Up → Down: 21,447  
-- True Up → Up: 77,264 [file:152]
-
-#### Random Forest
-
-- True Down → Down: 65,370  
-- True Down → Up: 42,621  
-- True Up → Down: 49,942  
-- True Up → Up: 48,769 [file:151]
-
-#### SVM
-
-- True Down → Down: 61,719  
-- True Down → Up: 46,272  
-- True Up → Down: 56,229  
-- True Up → Up: 42,482 [file:150]
-
-### ROC Analysis (Up & Down)
-
-The ROC curves show:
-
-- **Logistic Regression** closest to the top‑left corner for both classes.
-- **Neural Network** second‑best.
-- Tree, Random Forest, and SVM near the diagonal (weak discriminative performance). [file:147][file:148][file:153]
+> **Logistic Regression** is the strongest model in this workflow, significantly outperforming tree‑based and SVM baselines.
 
 ---
 
-## 🧪 Screenshots
+## 🧪 Confusion Matrices & ROC Curves
 
-Put these inside `screenshots/` so the links render on GitHub:
+Place these PNGs at the repo root (or in `screenshots/` and adjust paths).
 
-- Dataset loader:  
-  ![NAS100 dataset loader](./screenshots/Nasdaq_dataset.jpg)
+### Confusion Matrices
 
-- Feature engineering (Formula):  
-  ![Formula widget](./screenshots/formulas.jpg)
+- Logistic Regression  
+  ![Logistic Regression confusion matrix](confusion_matrix_logistic_regression.png)
 
-- Python Script logic:  
-  ![Python Script widget](./screenshots/Python_script.jpg)
+- Neural Network  
+  ![Neural Network confusion matrix](confusion_matrix_neural_networks.png)
 
-- Processed data table:  
-  ![Processed data table](./screenshots/data_table_formula_applied.jpg)
+### ROC Curves
 
-- Test & Score summary:  
-  ![Test and Score results](./screenshots/tests_and_scores.jpg)
+- ROC – Up class  
+  ![ROC Analysis Up](ROC_Analysis_up.png)
 
-- Confusion matrices:  
-  ![Logistic Regression confusion matrix](./screenshots/confusion_matrix_logistic_regression.jpg)  
-  ![Neural Network confusion matrix](./screenshots/confusion_matrix_neural_networks.jpg)  
-  ![Random Forest confusion matrix](./screenshots/confusion_matrix_random_forest.jpg)  
-  ![SVM confusion matrix](./screenshots/confusion_matrix_SVM.jpg)
-
-- ROC curves:  
-  ![ROC analysis Up](./screenshots/ROC_Analysis_up.jpg)  
-  ![ROC analysis Down](./screenshots/ROC_Analysis_down.jpg)
+- ROC – Down class  
+  ![ROC Analysis Down](ROC_Analysis_down.png)
 
 ---
 
 ## 🧠 Methodology (Research‑Style)
 
 1. **Data Source**  
-   - NASDAQ‑100 index OHLCV data from Kaggle NAS100 dataset [web:261][web:258].
+   NASDAQ‑100 (NAS100) index OHLCV data from Kaggle (multi‑timeframe).
 
 2. **Preprocessing & Feature Engineering**  
-   - Filter to a chosen timeframe and sampling interval (e.g., 15‑minute candles).  
+   - Select a time frame (e.g., intraday candles).  
    - Compute `body`, `upper_wick`, `lower_wick` via Formula.  
-   - Construct `NextDayMove` labels using Python Script (Up/Down).
+   - Create `NextDayMove` labels in Python Script.
 
-3. **Model Selection**  
-   - Baseline tree‑based and kernel‑based models (Tree, Random Forest, SVM).  
-   - Nonlinear Neural Network.  
-   - Linear Logistic Regression as a benchmark.
+3. **Model Comparison**  
+   - Train SVM, Tree, Random Forest, Neural Network, and Logistic Regression in Orange.
+   - Use consistent cross‑validation configuration across models.
 
-4. **Evaluation**  
-   - 5‑fold cross‑validation with Test & Score.  
-   - Confusion Matrix and ROC Analysis for interpretability and diagnostics.
-
-5. **Interpretation**  
-   - Logistic Regression substantially outperforms other models on AUC, accuracy, F1, and MCC.  
-   - Tree/Random Forest/SVM perform only slightly above random on this setup.  
-   - Suggests that, under this labeling and feature definition, the decision boundary may be largely linear in the engineered feature space — but this requires further validation.
+4. **Evaluation & Interpretation**  
+   - Compare AUC, accuracy (CA), F1, precision, recall, MCC.
+   - Inspect confusion matrices and ROC curves for each model.
+   - Observe that simple Logistic Regression performs best on this feature/label setup.
 
 ---
 
 ## ⚠️ Limitations & Future Work
 
-Although the results for Logistic Regression look extremely strong, financial prediction is highly sensitive to:
+This is a **student research workflow**, not a production trading system.
 
-- **Data leakage risk** (e.g., using overlapping windows or future information in features).
-- **Temporal validation design** (rolling/forward‑chaining vs random shuffles).
-- **Non‑stationarity** of markets across regimes.
+Limitations:
 
-Future research directions:
+- Possible **data leakage** or temporal split issues (random CV on time‑series can inflate metrics).
+- Only a limited set of candlestick features is used.
+- No explicit regime segmentation (bull/bear markets, volatility clusters).
 
-- Time‑ordered train/validation/test splits instead of random CV.
-- Stress‑testing across different NASDAQ‑100 time periods.
-- Comparing additional feature sets (multi‑candle patterns, volatility regimes, macro signals).
-- Testing robustness on other indices (e.g., NIFTY, S&P 500) and asset classes.
+Future improvements:
+
+- Use **time‑ordered splits** or rolling window validation.
+- Add more features (multi‑candle patterns, volatility, trend indicators).
+- Test robustness on other indices and timeframes.
+- Export models to Python and evaluate out‑of‑sample on unseen periods.
 
 ---
 
-## 🗃️ Repository Structure
+## 🗃️ Repository Structure (Suggestion)
 
-Recommended layout:
+You can keep it simple:
 
 ```text
 stock-pattern-orange/
 ├── README.md
 ├── stock_pattern_predictor.ows
-├── logistic_regression_stock_model.pkcls
 ├── processed_stock_data.csv
-├── raw_data_sample.csv
-└── screenshots/
-    ├── Nasdaq_dataset.jpg
-    ├── formulas.jpg
-    ├── Python_script.jpg
-    ├── data_table_formula_applied.jpg
-    ├── tests_and_scores.jpg
-    ├── confusion_matrix_logistic_regression.jpg
-    ├── confusion_matrix_neural_networks.jpg
-    ├── confusion_matrix_random_forest.jpg
-    ├── confusion_matrix_SVM.jpg
-    ├── ROC_Analysis_up.jpg
-    └── ROC_Analysis_down.jpg
+├── logistic_regression_stock_model.pkcls
+├── confusion_matrix_logistic_regression.png
+├── confusion_matrix_neural_networks.png
+├── ROC_Analysis_up.png
+├── ROC_Analysis_down.png
+└── tests_and_scores.png
 ```
 
 ---
 
 ## ⚙️ Reproducing the Workflow
 
-### Prerequisites
+### Requirements
 
-- [Orange Data Mining](https://orangedatamining.com/) installed.
-- Access to the Kaggle NASDAQ‑100 dataset CSV [web:258][web:261].
+- Orange Data Mining installed (Orange 3).
+- NASDAQ‑100 dataset CSV from Kaggle.
 
 ### Steps
 
-1. **Open the workflow**
-
-   - Launch Orange.
-   - Open `stock_pattern_predictor.ows`. [web:190]
-
-2. **Relink the dataset**
-
-   - If prompted, point the File widget to your NAS100 CSV from Kaggle.
-
-3. **Run the pipeline**
-
-   - Check `Formula` for `body`, `upper_wick`, `lower_wick`.
-   - Inspect the `Python Script` widget to confirm `NextDayMove` creation.
-   - Open **Test & Score**, **Confusion Matrix**, and **ROC Analysis** widgets.
-
-4. **Export artifacts**
-
-   - Use **Save Data** to generate `processed_stock_data.csv`. [web:257]  
-   - Use **Save Model** on Logistic Regression to export `logistic_regression_stock_model.pkcls`. [web:198]
+1. Open `stock_pattern_predictor.ows` in Orange.
+2. Relink the **File** widget to your NAS100 CSV if Orange asks.
+3. Confirm the **Formula** widget has `body`, `upper_wick`, `lower_wick`.
+4. Confirm the **Python Script** widget creates `NextDayMove`.
+5. Open **Test & Score**, **Confusion Matrix**, and **ROC Analysis** to reproduce results.
+6. Use **Save Data** for `processed_stock_data.csv` and **Save Model** for `logistic_regression_stock_model.pkcls` if needed.
 
 ---
 
-## 🌐 GitHub & Deployment (Optional)
+## 🌐 GitHub Setup
 
-If you want this repo to function as a **research artifact**:
-
-### Create & Push Repo
+Basic commands to push this repo:
 
 ```bash
 git init
@@ -325,7 +250,7 @@ git remote add origin https://github.com/YOUR_USERNAME/stock-pattern-orange.git
 git push -u origin main
 ```
 
-If you see a “fetch first” error because GitHub already has a default README, run:
+If GitHub already has a default README and you get a “fetch first” error:
 
 ```bash
 git pull origin main --rebase
@@ -338,15 +263,13 @@ git push -u origin main
 
 **Tanmay Bhardwaj**
 
-- 💼 [LinkedIn](https://www.linkedin.com/in/tanmay-bhardwaj-448481334/)
-- 📧 [tanmaybhardwaj.jha@gmail.com](mailto:tanmaybhardwaj.jha@gmail.com)
-
----
+- 💼 LinkedIn: https://www.linkedin.com/in/tanmay-bhardwaj-448481334/
+- 📧 Email: tanmaybhardwaj.jha@gmail.com
 
 <div align="center">
 
-Made with 📊 & 🧠 by Tanmay Bhardwaj  
+Made with 📊 and 🧠 by Tanmay Bhardwaj  
 
-*Student research workflow on NASDAQ‑100 candlestick features using Orange Data Mining.*
+*Research‑style Orange ML workflow on NASDAQ‑100 candlestick features.*
 
 </div>
